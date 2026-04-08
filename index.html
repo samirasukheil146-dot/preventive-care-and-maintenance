@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Preserve & Protect | Preventive Care for Personal & Public Property</title>
+    <!-- Google Fonts & simple reset for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f9fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header hero */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4c5e 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 12px 25px -10px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 80%;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .badge {
+            background: #ffc857;
+            color: #1e3b44;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* section headers */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #ffc857;
+            display: inline-block;
+            color: #0f3b4a;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #2c5a6e;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* card grids */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #e6edf0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #cbdde4;
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #1c4e63;
+        }
+
+        .card p {
+            color: #2c4758;
+            margin-bottom: 1rem;
+        }
+
+        .list-benefits {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-benefits li {
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .list-benefits li::before {
+            content: "✓";
+            color: #2b8c5e;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* comparison table (public vs personal insights) */
+        .insight-block {
+            background: #eef3f7;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .table-compare {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table-compare th, .table-compare td {
+            text-align: left;
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid #cbdde4;
+        }
+
+        .table-compare th {
+            font-weight: 700;
+            color: #0f3b4a;
+            font-size: 1.1rem;
+        }
+
+        .table-compare tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: #fffaec;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 6px solid #ffc857;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #1e3b44;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffc857;
+            color: #1e3b44;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: #f0b429;
+            transform: scale(0.98);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 1px solid #d0e2ea;
+            padding: 2rem 0 1.5rem;
+            color: #5a7c8c;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { max-width: 100%; font-size: 1rem; }
+            .section-title { font-size: 1.5rem; }
+            .container { padding: 1rem; }
+            .hero { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero section -->
+    <div class="hero">
+        <div class="badge">🔧 smart stewardship · long-term value</div>
+        <h1>Preventive care & maintenance:<br>the invisible pillar of lasting value</h1>
+        <p>From your home appliances to public parks and roads — small, consistent actions prevent big failures, save resources, and protect what matters most.</p>
+    </div>
+
+    <!-- intro text -->
+    <div style="margin-bottom: 1.5rem;">
+        <p style="font-size: 1.1rem; font-weight: 400;">✅ Preventive maintenance isn’t just about fixing things — it's a mindset of responsibility. Whether it’s your personal vehicle, a community library, or a municipal bridge, proactive care extends lifespan, boosts safety, and reduces long-term costs. Explore why it matters.</p>
+    </div>
+
+    <!-- 2 main categories: Personal property / Public property -->
+    <div>
+        <span class="section-title">🏡 Personal property</span>
+        <p class="subhead">Your home, vehicles, electronics, and valuables — care today avoids costly emergencies tomorrow.</p>
+        <div class="grid-2col">
+            <div class="card">
+                <div class="card-icon">🏠🔧</div>
+                <h3>Home & appliances</h3>
+                <p>Regular HVAC filter changes, gutter cleaning, and inspecting plumbing can prevent 80% of major home failures. Minor efforts preserve property value and indoor comfort.</p>
+                <ul class="list-benefits">
+                    <li>Reduce energy bills by 15–20%</li>
+                    <li>Avoid water damage & mold risks</li>
+                    <li>Extend appliance lifespan (fridge, AC, water heater)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚗⚙️</div>
+                <h3>Vehicles & transport</h3>
+                <p>Oil changes, tire rotations, brake checks — preventive auto maintenance is 10x cheaper than major repairs. Plus, it ensures road safety and reliability.</p>
+                <ul class="list-benefits">
+                    <li>Improve fuel efficiency & performance</li>
+                    <li>Prevent sudden breakdowns & accidents</li>
+                    <li>Higher resale value when well-maintained</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">💻📱</div>
+                <h3>Digital & personal tech</h3>
+                <p>Backups, software updates, physical cleaning — protects your data and devices from obsolescence and cyber threats.</p>
+                <ul class="list-benefits">
+                    <li>Defend against ransomware & data loss</li>
+                    <li>Extend device usability by years</li>
+                    <li>Save on expensive data recovery</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- public property section -->
+    <div style="margin-top: 2rem;">
+        <span class="section-title">🏛️ Public property & infrastructure</span>
+        <p class="subhead">Roads, bridges, parks, public transit — collective preventive care saves taxpayer money and enhances quality of life.</p>
+        <div class="grid-2col">
+            <div class="card">
+                <div class="card-icon">🛣️🌉</div>
+                <h3>Roads & bridges</h3>
+                <p>Routine crack sealing, drainage maintenance, and joint repairs prevent potholes and structural decay. Every $1 spent on preventive road maintenance saves $6–10 in future reconstruction.</p>
+                <ul class="list-benefits">
+                    <li>Safer driving & fewer accidents</li>
+                    <li>Reduced traffic disruptions</li>
+                    <li>Longer pavement life (up to 20+ years)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌳🏞️</div>
+                <h3>Parks & community assets</h3>
+                <p>Playground equipment inspections, tree pruning, litter management — preventive care keeps public spaces inviting, safe, and sustainable.</p>
+                <ul class="list-benefits">
+                    <li>Prevent injuries & liability claims</li>
+                    <li>Preserve green spaces for generations</li>
+                    <li>Boost community pride & usage</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">💧🚰</div>
+                <h3>Water & utility systems</h3>
+                <p>Leak detection, pipe corrosion monitoring, and regular flushing avoid catastrophic main breaks and water contamination.</p>
+                <ul class="list-benefits">
+                    <li>Reduce water loss (saves millions of gallons)</li>
+                    <li>Avert service outages & health hazards</li>
+                    <li>Lower emergency repair costs</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- comparison insight : key differences & synergy -->
+    <div class="insight-block">
+        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">📊 Personal vs. Public: Shared principles, different scales</h3>
+        <p style="margin-bottom: 1rem;">While the owner changes, the logic stays: <strong>prevention > reaction</strong>. Here's how responsibilities and benefits align:</p>
+        <table class="table-compare">
+            <thead>
+                <tr><th>Aspect</th><th>🏠 Personal Property</th><th>🏙️ Public Property</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>💰 Cost of neglect</td><td>High repair bills, health risks (mold, fire)</td><td>Tax hikes, infrastructure collapse, loss of service</td></tr>
+                <tr><td>🕒 Maintenance frequency</td><td>Monthly to yearly (DIY or contractor)</td><td>Regular inspections & scheduled renewal programs</td></tr>
+                <tr><td>👥 Responsibility</td><td>Homeowner / renter / individual</td><td>Government agencies, public works, communities</td></tr>
+                <tr><td>⭐ Key metric</td><td>Asset lifespan, safety, home value</td><td>Public safety, economic productivity, equity</td></tr>
+                <tr><td>⚡ Preventive action ROI</td><td>Every $1 saves $4–10 in future costs</td><td>Every $1 saves $6–15 in major reconstruction</td></tr>
+            </tbody>
+        </table>
+        <div style="margin-top: 1.2rem; font-size: 0.95rem; background: #fff; border-radius: 1rem; padding: 0.8rem 1rem;">
+            💡 <strong>Shared truth:</strong> A stitch in time saves nine — whether it's resealing your wooden deck or repaving a city street.
+        </div>
+    </div>
+
+    <!-- real-world impact & statistics -->
+    <div class="highlight">
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between;">
+            <div>
+                <h3 style="font-size: 1.6rem; font-weight: 700;">📈 The case for prevention: numbers speak</h3>
+                <p style="margin: 0.5rem 0 0;">Strategic maintenance creates cascading benefits for both private owners and entire communities.</p>
+            </div>
+            <div class="btn" id="factTrigger">💡 Show a surprising fact</div>
+        </div>
+        <div id="dynamicFact" style="margin-top: 1.5rem; background: white; padding: 1rem 1.2rem; border-radius: 1rem; font-size: 1rem; font-weight: 500; color: #1a4c5e;">
+            🚀 <strong>Did you know?</strong> According to FHA, every $1 spent on preventive bridge maintenance avoids $11 in future emergency repairs. For personal property, a well-maintained HVAC lasts 40% longer.
+        </div>
+    </div>
+
+    <!-- action steps: practical checklist -->
+    <div style="margin: 2rem 0 1rem;">
+        <span class="section-title">✅ Your preventive action checklist</span>
+        <p class="subhead">Small habits, huge returns — for your own assets and shared spaces.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;">
+            <div style="flex: 1; min-width: 220px; background: #ffffffd9; border-radius: 1rem; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                <h4 style="font-weight: 700; margin-bottom: 0.8rem;">🔹 For personal property:</h4>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 0.5rem;">✓ Test smoke/CO detectors monthly</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Inspect roof & gutters twice a year</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Flush water heater annually</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Rotate tires & check fluids</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Backup important files weekly</li>
+                </ul>
+            </div>
+            <div style="flex: 1; min-width: 220px; background: #ffffffd9; border-radius: 1rem; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                <h4 style="font-weight: 700; margin-bottom: 0.8rem;">🏙️ For public & shared property:</h4>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 0.5rem;">✓ Report potholes & broken lights to local gov</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Join community clean-up days</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Support infrastructure bonds & levies</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Use public facilities responsibly</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Advocate for regular asset inspections</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- testimonials / analogy -->
+    <div style="background: #fef7e0; border-radius: 1.5rem; margin: 2rem 0; padding: 1.8rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+        <p class="quote">"Preventive maintenance is like brushing your teeth — you don't wait for cavities to start caring. Our home, our roads, our parks deserve the same consistent attention. It's the ultimate form of respect and foresight."</p>
+        <p style="margin-top: 0.8rem; font-weight: 500;">— Elena R., urban planner & homeowner</p>
+    </div>
+
+    <!-- why it matters for future generations -->
+    <div class="grid-2col" style="margin-bottom: 1rem;">
+        <div class="card" style="background: #eef3f0;">
+            <div class="card-icon">🌍♻️</div>
+            <h3>Environmental & economic synergy</h3>
+            <p>Preventive care drastically reduces waste — fewer discarded electronics, less construction debris, and lower carbon emissions from major repairs. Maintaining property means consuming less raw materials.</p>
+            <div style="font-weight: 600; margin-top: 0.6rem;">→ Smart maintenance = circular economy in action</div>
+        </div>
+        <div class="card" style="background: #eef3f0;">
+            <div class="card-icon">🧠⚡</div>
+            <h3>Peace of mind & resilience</h3>
+            <p>Knowing your assets are in good condition reduces stress and uncertainty. For public infrastructure, preventive care creates resilient cities that can better withstand storms, floods, and heavy usage.</p>
+            <div style="font-weight: 600; margin-top: 0.6rem;">→ Proactive = prepared, not panicked</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 — Preventive Care Initiative | Built to inspire smarter stewardship of personal & public assets.</p>
+        <p style="margin-top: 0.4rem;">📌 “Maintenance is not an expense — it’s an investment in longevity and safety.”</p>
+    </footer>
+</div>
+
+<script>
+    // interactive fact rotator to reinforce the message dynamically
+    const factBtn = document.getElementById('factTrigger');
+    const factBox = document.getElementById('dynamicFact');
+    
+    const facts = [
+        "🏡 Personal: Replacing a roof costs $8,000+, but annual inspections + minor repairs cost just $200–400. That's a 95% savings potential!",
+        "🚦 Public: The American Society of Civil Engineers estimates that by 2039, the U.S. faces a $2.59 trillion infrastructure gap — but preventive maintenance could reduce this by 30%.",
+        "🔧 Auto: A $50 oil change every 5k miles prevents engine damage that costs $4,000+ to replace. Preventive care = 80x ROI!",
+        "🌳 Green spaces: Regularly maintained parks increase surrounding property values by up to 20% and reduce crime rates.",
+        "💡 Did you know? 75% of home appliance failures are caused by dirt, dust, and lack of routine cleaning — fully preventable.",
+        "🛣️ For every $1 spent on preventive road maintenance, agencies save $6–10 in future capital repairs — money that can fund schools or healthcare."
+    ];
+    
+    let currentIdx = 0;
+    function updateFact() {
+        currentIdx = (currentIdx + 1) % facts.length;
+        if (factBox) {
+            factBox.innerHTML = `💡 <strong>Quick insight:</strong> ${facts[currentIdx]}`;
+        }
+    }
+    
+    if (factBtn) {
+        factBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            updateFact();
+            // optional small animation
+            factBox.style.transition = "all 0.2s";
+            factBox.style.transform = "scale(0.98)";
+            setTimeout(() => { factBox.style.transform = "scale(1)"; }, 120);
+        });
+    }
+    
+    // auto-rotate fact every 15 seconds, but keep it non-intrusive
+    let intervalId = setInterval(() => {
+        if (factBox && document.hasFocus()) {
+            currentIdx = (currentIdx + 1) % facts.length;
+            factBox.innerHTML = `💡 <strong>Quick insight:</strong> ${facts[currentIdx]}`;
+        }
+    }, 15000);
+    
+    // Clean up interval if page gets hidden? optional but fine
+    window.addEventListener('beforeunload', () => {
+        if (intervalId) clearInterval(intervalId);
+    });
+    
+    // manual first load, set random fact
+    const randomStart = Math.floor(Math.random() * facts.length);
+    if (factBox) {
+        factBox.innerHTML = `💡 <strong>Quick insight:</strong> ${facts[randomStart]}`;
+        currentIdx = randomStart;
+    }
+</script>
+</body>
+</html>
